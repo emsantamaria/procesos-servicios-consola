@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RunnerController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">procesos-servicios-consola</a> &gt; <a href="index.source.html" class="el_package">org.formacion.procesos.controllers</a> &gt; <span class="el_source">RunnerController.java</span></div><h1>RunnerController.java</h1><pre class="source lang-java linenums">package org.formacion.procesos.controllers;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.Scanner;
+
+import org.formacion.procesos.services.impl.ComandoLsService;
+import org.formacion.procesos.services.impl.ComandoPsService;
+import org.springframework.stereotype.Service;
+
+@Service
+/**
+ * @author emsantamaria
+ * @version 1.0.0
+ */
+<span class="fc" id="L17">public class RunnerController {</span>
+    /**
+     * Funcion que muestra el menu de la consola
+     * @return Comando insertado por el usuario
+     */
+    public String menuConsola(String opt) {
+<span class="fc" id="L23">        Scanner scanner = new Scanner(System.in);</span>
+<span class="fc" id="L24">        String comando =opt;</span>
+<span class="fc" id="L25">        System.out.println(&quot;=== Lanzador de Procesos (CLI) Linux/Windows ===\n&quot; +</span>
+                &quot;Comandos:\n&quot; +
+                &quot;  run PING \n&quot; +
+                &quot;  run LIST_DIR \n&quot; +
+                &quot;  run DFIR \n&quot; +
+                &quot;  help | os | exit\n&quot;);
+<span class="pc bpc" id="L31" title="1 of 2 branches missed.">        if(opt==null){</span>
+<span class="nc" id="L32">                comando = scanner.nextLine();  </span>
+        }    
+<span class="fc" id="L34">          return comando;      </span>
+    }
+
+    /**
+     * Funcion que muestra la pantalla de ayuda de la consola
+     * @return true si se ha mostrado la ayuda correctamente
+     */
+    public boolean helpConsola(String opt) {
+<span class="fc" id="L42">        System.out.println(</span>
+                &quot;Escriba el comando y help para ver los subcomandos permitidos\n&quot; +
+                        &quot;run PING HELP\n&quot; +
+                        &quot;run LIST_DIR HELP\n&quot; +
+                        &quot;run DFIR HELP\n&quot;+
+                        &quot;press ENTER to go back&quot;);
+<span class="fc" id="L48">        Scanner scanner = new Scanner(System.in);</span>
+<span class="fc" id="L49">        String sc=opt;</span>
+<span class="pc bpc" id="L50" title="1 of 2 branches missed.">        if(opt==null){</span>
+<span class="nc" id="L51">            sc=scanner.nextLine();    </span>
+        }
+        
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if(sc.equals(&quot;&quot;)){</span>
+<span class="fc" id="L55">                return true;</span>
+        }
+<span class="fc" id="L57">        helpComandos(sc);</span>
+<span class="fc" id="L58">        return true;</span>
+        }
+
+    /**
+     * Funcion que muestra la ayuda de los comandos
+     * @param comando Comando del que se quiere ver la ayuda
+     */
+    public void helpComandos(String comando){
+<span class="fc bfc" id="L66" title="All 4 branches covered.">        if(comando==null||comando.isBlank()){</span>
+<span class="fc" id="L67">            return;</span>
+        }
+<span class="fc" id="L69">        List&lt;String&gt;commands= new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L70" title="All 4 branches covered.">        switch (comando.toUpperCase()) {</span>
+<span class="fc" id="L71">                case &quot;PING HELP&quot;-&gt; commands=  new ComandoPsService().getComandos();  </span>
+<span class="fc" id="L72">                case &quot;LIST_DIR HELP&quot;-&gt; commands=new ComandoLsService().getComandos();  </span>
+<span class="fc" id="L73">                case &quot;DFIR HELP&quot;-&gt;commands=new ComandoLsService().getComandos();</span>
+                }
+<span class="fc" id="L75">        String comandoPuro=comando.split(&quot; &quot;)[0];</span>
+<span class="fc" id="L76">        System.err.println(&quot;Comandos validos:\n&quot;);</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">                for (String string : commands) {</span>
+<span class="fc" id="L78">                     System.err.println(comandoPuro.toUpperCase()+&quot; &quot;+string);   </span>
+<span class="fc" id="L79">                     }</span>
+<span class="fc" id="L80">        }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

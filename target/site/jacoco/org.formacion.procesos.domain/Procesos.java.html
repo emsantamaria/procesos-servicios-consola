@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Procesos.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">procesos-servicios-consola</a> &gt; <a href="index.source.html" class="el_package">org.formacion.procesos.domain</a> &gt; <span class="el_source">Procesos.java</span></div><h1>Procesos.java</h1><pre class="source lang-java linenums">package org.formacion.procesos.domain;
+
+import org.formacion.procesos.controllers.ProccesController;
+import org.formacion.procesos.controllers.RunnerController;
+import org.formacion.procesos.services.impl.ComandoDfService;
+import org.formacion.procesos.services.impl.ComandoLsService;
+import org.formacion.procesos.services.impl.ComandoPsService;
+import org.formacion.procesos.services.impl.abstractas.ComandoServiceAbstract;
+import org.springframework.stereotype.Component;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+@Component
+/**
+ * @author emsantamaria
+ * @version 1.0.0
+ */
+<span class="fc" id="L21">public class Procesos {</span>
+<span class="fc" id="L22">    ProccesController pc=new ProccesController();</span>
+<span class="fc" id="L23">    RunnerController runnerService=new RunnerController();</span>
+    ComandoServiceAbstract cService;
+
+    /**
+     * Funcion que ejecuta el comando en el sistema operativo
+     * @param command Comando a ejecutar
+     * @return true si el comando se ha ejecutado correctamente, false en caso contrario
+     */
+     public boolean ejecutarComando(String command){
+        try {
+<span class="fc" id="L33">            Process process=new ProcessBuilder(&quot;sh&quot;, &quot;-c&quot;, command+&quot;&gt; src/main/resources/mis_procesos.txt&quot;).start();</span>
+<span class="fc" id="L34">            process.waitFor();</span>
+<span class="nc" id="L35">        } catch (Exception e) {</span>
+<span class="nc" id="L36">            e.printStackTrace();</span>
+<span class="nc" id="L37">            return false;</span>
+<span class="fc" id="L38">        }</span>
+<span class="fc" id="L39">        return true;</span>
+    }
+    
+    /**
+     * Funcion que ejecuta el comando pasado desde consola
+     * @param command Comando a ejecutar
+     * @return true si el comando se ha ejecutado correctamente, false en caso contrario
+     * NOTA:(este metoodo debe pasar a ProccesController, arreglar el proximas versiones)
+     */
+    public boolean command(String command){
+<span class="fc" id="L49">        String[]commandArray=pc.separar(command);</span>
+<span class="fc" id="L50">        String path=&quot;&quot;;</span>
+<span class="fc" id="L51">        path=pc.definirPath(commandArray, path);</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if(!comprobarDir(path)){</span>
+<span class="fc" id="L53">            return false;</span>
+        }
+<span class="pc bpc" id="L55" title="1 of 5 branches missed.">        switch (commandArray[0]) {</span>
+<span class="fc" id="L56">            case &quot;PING&quot;-&gt; cService=new ComandoPsService();</span>
+<span class="fc" id="L57">            case &quot;LIST_DIR&quot;-&gt;cService=new ComandoLsService();</span>
+<span class="fc" id="L58">            case &quot;DFIR&quot;-&gt;cService=new ComandoDfService();</span>
+<span class="nc" id="L59">            case &quot;HELP&quot;-&gt;{return runnerService.helpConsola(null);}     </span>
+        }
+<span class="fc" id="L61">        return ejecucion(commandArray, path);</span>
+    }
+    
+    /**
+     * Funcion que compreaba si el comando es correcto y lo ejecuta
+     * @param array Array con las partes del comando
+     * @param path Ruta del comando
+     * @return true si el comando se ha ejecutado correctamente, false en caso contrario
+     */
+    public boolean ejecucion(String[]array,String path){
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        if(cService==null){</span>
+<span class="fc" id="L72">            return false;</span>
+        }
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        if(cService.comprobar(array,cService.getComandos())){</span>
+<span class="fc" id="L75">            System.out.println(path);</span>
+<span class="fc" id="L76">                return ejecutarComando(cService.decir(array)+path);</span>
+            } 
+<span class="fc" id="L78">        return false;</span>
+    }
+
+    public boolean comprobarDir(String path){
+<span class="fc" id="L82">        File file=new File(path);</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        if(path.equals(&quot;&quot;)){</span>
+<span class="fc" id="L84">            return true;</span>
+        }
+<span class="fc" id="L86">        return file.exists();</span>
+    }
+
+
+ 
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

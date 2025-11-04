@@ -1,0 +1,9 @@
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/controllers/RunnerControllerTest.java
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/domain/ProcessTest.java
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/services/impl/abstracta/ComandoServiceTest.java
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/services/impl/CommandLsTest.java
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/controllers/ConsolaControllerTest.java
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/repository/CommandSalidaTest.java
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/services/impl/ComandoDfTest.java
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/services/impl/CommandPsTest.java
+/media/dam/Elements/procesos-servicios-consola/src/test/java/org/formacion/controllers/ProccessControllerTest.java

@@ -1,0 +1,12 @@
+org/formacion/procesos/ProcesosServiciosApplication.class
+org/formacion/procesos/repository/impl/CommandSalidarepository.class
+org/formacion/procesos/services/interfaces/ComandoInterface.class
+org/formacion/procesos/services/impl/ComandoDfService.class
+org/formacion/procesos/domain/Procesos.class
+org/formacion/procesos/controllers/ProccesController.class
+org/formacion/procesos/services/impl/ComandoPsService.class
+org/formacion/procesos/services/impl/abstractas/ComandoServiceAbstract.class
+org/formacion/procesos/controllers/ConsolaController.class
+org/formacion/procesos/repository/interfaces/CommandSaverInterface.class
+org/formacion/procesos/services/impl/ComandoLsService.class
+org/formacion/procesos/controllers/RunnerController.class

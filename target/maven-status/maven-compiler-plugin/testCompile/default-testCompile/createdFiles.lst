@@ -1,0 +1,10 @@
+org/formacion/services/impl/ComandoDfTest.class
+org/formacion/controllers/ConsolaControllerTest.class
+org/formacion/repository/CommandSalidaTest.class
+org/formacion/services/impl/abstracta/ComandoServiceTest.class
+org/formacion/controllers/RunnerControllerTest.class
+org/formacion/domain/ProcessTest.class
+org/formacion/controllers/ProccessControllerTest.class
+org/formacion/services/impl/CommandPsTest.class
+org/formacion/services/impl/abstracta/ComandoServiceTest$1.class
+org/formacion/services/impl/CommandLsTest.class

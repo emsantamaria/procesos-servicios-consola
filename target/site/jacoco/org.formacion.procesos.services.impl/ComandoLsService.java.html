@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ComandoLsService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">procesos-servicios-consola</a> &gt; <a href="index.source.html" class="el_package">org.formacion.procesos.services.impl</a> &gt; <span class="el_source">ComandoLsService.java</span></div><h1>ComandoLsService.java</h1><pre class="source lang-java linenums">package org.formacion.procesos.services.impl;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import org.formacion.procesos.services.impl.abstractas.ComandoServiceAbstract;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+/**
+ * @author emsantamaria
+ * @version 1.0.0
+ * Extiende de ComandoServiceAbstract para el comando ls
+ */
+public class ComandoLsService extends ComandoServiceAbstract  {
+
+/*
+ * Lista de comandos nuevos y sus equivalentes oficiales
+ */
+<span class="fc" id="L21">final List&lt;String&gt; comandosOficiales=new ArrayList&lt;&gt;(Arrays.asList(</span>
+            &quot;ls -l&quot;, &quot;ls -la&quot;, &quot;ls -h&quot;, &quot;ls -R&quot;, &quot;ls -t&quot;, &quot;ls -S&quot;,
+            &quot;ls -r&quot;, &quot;ls --color&quot;, &quot;ls -1&quot;, &quot;ls -F&quot;, &quot;ls --full-time&quot;,
+            &quot;ls -la&quot;, &quot;ls -l -a&quot;, &quot;ls -lh&quot;, &quot;ls -la -h&quot;, &quot;ls -l -R&quot;,
+            &quot;ls -la -t&quot;, &quot;ls -la -S&quot;, &quot;ls -a -r&quot;, &quot;ls -la --color&quot;,
+            &quot;ls -l -F&quot;, &quot;ls --full-time -l&quot;, &quot;ls -la --color&quot;,
+            &quot;ls -la -h -t&quot;, &quot;ls -la -h -t -S&quot;, &quot;ls -la -r --full-time&quot;
+        ));
+<span class="fc" id="L29">final List&lt;String&gt; comandosNuevos=new ArrayList&lt;&gt;(List.of(</span>
+            &quot;LL&quot;,&quot;LN&quot;,
+            &quot;AB&quot;,&quot;CD&quot;, &quot;EF&quot;, &quot;GH&quot;, &quot;IJ&quot;,
+            &quot;KL&quot;, &quot;MN&quot;, &quot;OP&quot;, &quot;QR&quot;, &quot;ST&quot;,
+            &quot;UV&quot;, &quot;WX&quot;, &quot;YZ&quot;, &quot;AC&quot;, &quot;BD&quot;,
+            &quot;CE&quot;, &quot;DF&quot;, &quot;EG&quot;, &quot;HI&quot;, &quot;JK&quot;));
+    
+    /**
+     * Constructor de ComandoLsService
+     */
+@Autowired
+    public ComandoLsService(){
+<span class="fc" id="L41">        super();</span>
+<span class="fc" id="L42">    }</span>
+
+    /**
+     * Funcion que devuelve la lista de comandos nuevos
+     * @return Lista de comandos nuevos
+     */
+    @Override
+    public List&lt;String&gt;getComandos(){
+<span class="fc" id="L50">        return comandosNuevos;</span>
+    }
+
+
+/**
+ * Funcion que devuelve el comando real de ls
+ * @param command Array con las partes del comando
+ * @return String con el resultado del comando
+ */
+@Override
+public String decir(String[] command) {
+<span class="fc bfc" id="L61" title="All 2 branches covered.">    if(command.length==1){</span>
+<span class="fc" id="L62">        return &quot;ls&quot;;</span>
+    }
+<span class="fc bfc" id="L64" title="All 2 branches covered.">    if(command[1].contains(&quot;/&quot;)){</span>
+<span class="fc" id="L65">        return &quot;ls&quot;;</span>
+   }
+<span class="fc" id="L67">    int index=comandosNuevos.indexOf(command[1]);</span>
+<span class="fc" id="L68">    return comandosOficiales.get(index);</span>
+}
+    
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

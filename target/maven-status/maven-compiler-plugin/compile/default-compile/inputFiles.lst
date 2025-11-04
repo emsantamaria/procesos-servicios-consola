@@ -1,0 +1,12 @@
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/controllers/ConsolaController.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/controllers/ProccesController.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/services/interfaces/ComandoInterface.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/repository/interfaces/CommandSaverInterface.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/services/impl/ComandoLsService.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/ProcesosServiciosApplication.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/repository/impl/CommandSalidarepository.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/services/impl/ComandoDfService.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/controllers/RunnerController.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/services/impl/abstractas/ComandoServiceAbstract.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/domain/Procesos.java
+/media/dam/Elements/procesos-servicios-consola/src/main/java/org/formacion/procesos/services/impl/ComandoPsService.java
